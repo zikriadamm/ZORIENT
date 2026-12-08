@@ -1,21 +1,71 @@
-# Forex Quant Analyzer (100% Read-Only • Chat & CLI Engine)
+# ZORIENT — Live Trading Documentation & Forex Quant Analyzer
 
-Engine analisis Forex & Gold (`EURUSD`, `GBPUSD`, `USDJPY`, `XAUUSD`) berbasis **Python 3.13** yang terhubung langsung (secara **100% Read-Only**) ke terminal **MetaTrader 5** di Windows, dirancang untuk dipakai langsung lewat **chat Antigravity** atau terminal lewat `analyze.py` (tanpa website/browser).
+Aplikasi **100% Read-Only** berbasis **Python** untuk membaca akun **MetaTrader 5** di Windows secara langsung, terdiri dari:
+1. **ZORIENT Live Trading Journal Web** (`src/journal/server.py`) — Dashboard dokumentasi live hasil trading (Equity & Growth Curve, Posisi Terbuka real-time via WebSocket, Kalender P&L harian, pemisahan Deposit/Withdrawal, breakdown Pair/Sesi, catatan jurnal ber-PIN Admin, dan Mode Privasi publik).
+2. **Forex Quant Analyzer CLI** (`analyze.py`) — Screener SMC/ICT multi-timeframe (`M1`, `M5`, `M15`, `H1`), Intermarket Monitor & News Guard, Backtester konservatif (Walk-Forward & Monte Carlo), serta Risk/Lot Calculator.
 
-## Kemampuan Utama
+---
 
-1. **Screener & Analisis SMC/ICT Multi-Timeframe (`M1`, `M5`, `M15`, `H1`)**
-   - Quote Bid/Ask, spread live, dan candle langsung dari MT5 (`MetaTrader5` Python), otomatis menyelesaikan suffix broker (`-STDc`, `.c`, `.`, dll.).
-   - Deteksi **BOS / CHoCH**, **Order Block**, **Fair Value Gap (FVG)**, **Liquidity Sweep**, **Asian/London Session High-Low**, plus **EMA 9/21/50/200**, **Session VWAP**, **RSI**, **ATR**, dan **ADX**.
-2. **Intermarket Monitor & News Guard (CPI / NFP / FOMC)**
-   - Memantau **`USOIL`**, **`DXY`**, **`US10Y`**, **`US500`**, **`XAGUSD`**, korelasi antar pair, dan **SMT Divergence** (`EURUSD vs GBPUSD`, `XAUUSD vs XAGUSD`, `EURUSD vs DXY`).
-   - Sinkronisasi kalender ekonomi mingguan (waktu **WITA / UTC+8**) & checklist **US CPI**.
-3. **Backtesting Konservatif, Walk-Forward & Monte Carlo**
-   - Menggunakan spread historis per bar MT5, bebas *look-ahead bias* (sinyal bar `i` masuk di open bar `i+1`), preset **Standard** (`0` komisi) / **ECN Raw** (`7/lot`), dan aturan **SL-first** jika SL & TP sama-sama tersentuh di 1 candle.
-4. **Risk/Lot Calculator & Audit Histori Trade MT5**
-   - Hitung ukuran lot, estimasi margin (mendukung akun **Cent `USC`** maupun **Standard `USD`**), serta audit histori trade per pair & per sesi.
+## Prasyarat
 
-## Contoh Perintah CLI (`analyze.py`)
+- **Windows 10/11** (package Python `MetaTrader5` membutuhkan terminal MT5 lokal di Windows)
+- **MetaTrader 5** terpasang dan sudah login ke akun broker (Demo / Real / Cent `USC` / Standard `USD`)
+- **Python 3.11+**
+
+---
+
+## Instalasi Cepat
+
+```powershell
+# 1. Clone repository
+git clone https://github.com/zikriadamm/ZORIENT.git
+cd ZORIENT
+
+# 2. Buat & aktifkan virtual environment
+python -m venv .venv
+.venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -e .
+
+# 4. Salin konfigurasi environment
+copy .env.example .env
+```
+
+Buka file `.env` lalu sesuaikan minimal:
+- `JOURNAL_ADMIN_PIN` — **wajib ganti** dari default `1234` sebelum membagikan dashboard ke publik.
+- `JOURNAL_TITLE` — judul halaman (default: `Live Trading Documentation`).
+- `DEFAULT_TIMEZONE` — zona waktu tampilan (default: `Asia/Makassar`).
+
+---
+
+## Menjalankan ZORIENT Live Trading Journal
+
+1. Pastikan aplikasi **MetaTrader 5** terbuka dan login ke akun Anda.
+2. Jalankan `run_journal.bat` (klik ganda atau lewat terminal):
+   ```powershell
+   .\run_journal.bat
+   ```
+   Atau jalankan langsung via `uvicorn`:
+   ```powershell
+   .venv\Scripts\python.exe -m uvicorn src.journal.server:app --host 127.0.0.1 --port 8080
+   ```
+3. Buka di browser:
+   - **Mode Normal**: `http://127.0.0.1:8080`
+   - **Mode Privasi (siap share)**: `http://127.0.0.1:8080/?public=1` (menyembunyikan saldo, nominal uang, dan nomor akun/broker)
+
+### Membagikan ke Publik (Read-Only)
+Anda dapat mengekspos port `8080` menggunakan **Cloudflare Tunnel** atau **Ngrok**:
+```powershell
+cloudflared tunnel --url http://127.0.0.1:8080
+```
+- Pengunjung publik hanya dapat melihat data secara read-only.
+- Edit catatan jurnal (`POST /api/trades/{id}/note`) dan sinkronisasi manual (`POST /api/sync`) dilindungi **PIN Admin** (`JOURNAL_ADMIN_PIN`).
+- Saat terminal MT5 ditutup, dashboard tetap menampilkan snapshot terakhir dari database lokal `data/live_journal.sqlite`.
+
+---
+
+## Fitur CLI (`analyze.py`)
 
 ```powershell
 # Ringkasan pasar live MT5 + Intermarket + Kalender News
@@ -33,6 +83,8 @@ Engine analisis Forex & Gold (`EURUSD`, `GBPUSD`, `USDJPY`, `XAUUSD`) berbasis *
 # Audit histori trade akun MT5
 .venv\Scripts\python.exe analyze.py audit --days 90
 ```
+
+---
 
 ## Menjalankan Unit Tests
 

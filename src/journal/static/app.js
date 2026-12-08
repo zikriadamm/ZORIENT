@@ -768,7 +768,24 @@
     });
 
     el("syncNowBtn").addEventListener("click", async () => {
-      await fetch("/api/sync", { method: "POST" });
+      if (!state.adminPin) {
+        el("pinErrorMsg").classList.add("hidden");
+        el("pinInput").value = "";
+        el("pinModal").classList.remove("hidden");
+        el("pinInput").focus();
+        return;
+      }
+      const res = await fetch("/api/sync", {
+        method: "POST",
+        headers: { "X-Admin-Pin": state.adminPin },
+      });
+      if (res.status === 403) {
+        state.adminPin = "";
+        sessionStorage.removeItem("journal_admin_pin");
+        updateHeaderButtons();
+        el("pinModal").classList.remove("hidden");
+        return;
+      }
       await fetchDashboard();
     });
 

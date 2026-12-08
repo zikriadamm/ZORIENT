@@ -175,3 +175,9 @@ def test_journal_api_endpoints_and_pin_protection(tmp_path: Path, monkeypatch):
     )
     assert res_ok.status_code == 200
     assert res_ok.json()["note"]["setup_tag"] == "Breakout"
+
+    # Manual sync also requires valid PIN
+    assert client.post("/api/sync").status_code == 403
+    assert client.post("/api/sync", headers={"X-Admin-Pin": "0000"}).status_code == 403
+    res_sync = client.post("/api/sync", headers={"X-Admin-Pin": "4321"})
+    assert res_sync.status_code == 200

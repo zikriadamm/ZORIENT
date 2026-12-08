@@ -244,7 +244,11 @@ def create_journal_app(
         return {"ok": True, "note": saved}
 
     @app.post("/api/sync")
-    async def trigger_sync():
+    async def trigger_sync(
+        x_admin_pin: Optional[str] = Header(default=None, alias="X-Admin-Pin"),
+    ):
+        if not _verify_pin(x_admin_pin):
+            raise HTTPException(status_code=403, detail="PIN admin diperlukan untuk memicu sinkronisasi manual.")
         state = await asyncio.to_thread(syncer.sync_once, True)
         return {"ok": state["online"], "message": state["message"], "account": state["account"]}
 
