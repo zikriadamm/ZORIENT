@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-08T13:52:36.024Z",
+        "reason": "user confirmed: explicitly requested Inter as the primary font for ZORIENT"
+      }
+    ]
+  }
+}

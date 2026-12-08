@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "historyId": "27355fa8-7a0d-48e4-800c-10fd0a3b8c1a",
+  "currentRevision": "8b7abc86-2648-4a45-990f-21261a8f73ca",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\1d\\1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5"
+    },
+    "BRIEF.md": {
+      "hash": "358f41b1b5f6c920b8b35a2ad586a190bcb24aa7f289e97569532d00ab44ac01",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\35\\358f41b1b5f6c920b8b35a2ad586a190bcb24aa7f289e97569532d00ab44ac01"
+    },
+    "CLAUDE.md": {
+      "hash": "1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\1d\\1d4f0c8ca2507b94fd7c9df709fff01416adbd51a0f922b9d6ed2f40129147d5"
+    },
+    "STORYBOARD.md": {
+      "hash": "fcaa4cf1da606d6e61ad710384bdb5cef0b08edc7b29e92c9eae50d89d425441",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\fc\\fcaa4cf1da606d6e61ad710384bdb5cef0b08edc7b29e92c9eae50d89d425441"
+    },
+    "hyperframes.json": {
+      "hash": "ad5dadeef78a520800a9e5cdd27a92ff5ac37f11b6a07f611b6b52b9f8c79a17",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\ad\\ad5dadeef78a520800a9e5cdd27a92ff5ac37f11b6a07f611b6b52b9f8c79a17"
+    },
+    "index.html": {
+      "hash": "b29a030302932865289a402c454c9c0e3522ad786da1afed408e0b40f48761f8",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\b2\\b29a030302932865289a402c454c9c0e3522ad786da1afed408e0b40f48761f8"
+    },
+    "meta.json": {
+      "hash": "0b94178d791d61c4380d7e2327476b40dc719bca57b77d4be610c581912c022d",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\0b\\0b94178d791d61c4380d7e2327476b40dc719bca57b77d4be610c581912c022d"
+    },
+    "package.json": {
+      "hash": "e8f4a9432b65c52fa4283a24e0019f5e9204c3905b357066b1a07dee344c37a1",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\e8\\e8f4a9432b65c52fa4283a24e0019f5e9204c3905b357066b1a07dee344c37a1"
+    },
+    "assets/vo-1.mp3": {
+      "hash": "7b837b52b69440ff76b901771a8c51598c4c52a169b18688be5307634fc92aef",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\7b\\7b837b52b69440ff76b901771a8c51598c4c52a169b18688be5307634fc92aef"
+    },
+    "assets/vo-2.mp3": {
+      "hash": "845060d638c38bdb48edb75f2ac388e3405b3b345cb2d1f338e5a2aa88044323",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\84\\845060d638c38bdb48edb75f2ac388e3405b3b345cb2d1f338e5a2aa88044323"
+    },
+    "assets/vo-3.mp3": {
+      "hash": "77c15bf65af69444e66e1620e25152c5d0251eb7cb878f09cd28f073310eb46a",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\77\\77c15bf65af69444e66e1620e25152c5d0251eb7cb878f09cd28f073310eb46a"
+    },
+    "assets/vo-4.mp3": {
+      "hash": "10c24dc7de50eaa0fd2585f3cf049af2d73c4e573c1ee047192c2b2286126165",
+      "content": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\10\\10c24dc7de50eaa0fd2585f3cf049af2d73c4e573c1ee047192c2b2286126165"
+    }
+  },
+  "revisions": {
+    "dd4072db-9348-4615-905e-d100d213465f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796467282656,
+      "endedAt": 1796467282659,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\20\\20be3c9e5250936388802e0f1f7b255ba5b5c2d444e707a652a6f0657631280c",
+          "after": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\3e\\3ee261d75bac6a0a8c11e129ca8f1bc554c11a6673684be8794fb2ca55c8fb58"
+        }
+      }
+    },
+    "57bf67f4-42e1-4f16-a667-c33b2880cb28": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796467393946,
+      "endedAt": 1796467393949,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\3e\\3ee261d75bac6a0a8c11e129ca8f1bc554c11a6673684be8794fb2ca55c8fb58",
+          "after": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\2a\\2add44160b20461be8b239bd0c57824b0d121ada1b08bf7aed0adadf35f1062e"
+        }
+      }
+    },
+    "8b7abc86-2648-4a45-990f-21261a8f73ca": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796468122828,
+      "endedAt": 1796468122882,
+      "files": {
+        "assets/vo-1.mp3": {
+          "before": null,
+          "after": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\7b\\7b837b52b69440ff76b901771a8c51598c4c52a169b18688be5307634fc92aef"
+        },
+        "assets/vo-2.mp3": {
+          "before": null,
+          "after": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\84\\845060d638c38bdb48edb75f2ac388e3405b3b345cb2d1f338e5a2aa88044323"
+        },
+        "assets/vo-3.mp3": {
+          "before": null,
+          "after": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\77\\77c15bf65af69444e66e1620e25152c5d0251eb7cb878f09cd28f073310eb46a"
+        },
+        "assets/vo-4.mp3": {
+          "before": null,
+          "after": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\10\\10c24dc7de50eaa0fd2585f3cf049af2d73c4e573c1ee047192c2b2286126165"
+        },
+        "index.html": {
+          "before": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\2a\\2add44160b20461be8b239bd0c57824b0d121ada1b08bf7aed0adadf35f1062e",
+          "after": "C:\\Users\\tedon\\.cache\\hyperframes\\history\\27355fa8-7a0d-48e4-800c-10fd0a3b8c1a\\blobs\\b2\\b29a030302932865289a402c454c9c0e3522ad786da1afed408e0b40f48761f8"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "c2630698-2ddb-459a-b6ec-acc310702f8a"
+    },
+    "revisions": {
+      "dd4072db-9348-4615-905e-d100d213465f": [
+        {
+          "id": "3b9b9d21-8f74-4956-b455-d673b242f8e5",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 3000,
+              "contrast": true,
+              "strict": false,
+              "snapshots": false,
+              "browserGpuMode": "auto"
+            }
+          },
+          "createdAt": 1796467300735,
+          "contentHash": "2bab8379a725bebd355f9fe4d7222321e88ddcdaee71de1daf2438b87d108397",
+          "revision": "dd4072db-9348-4615-905e-d100d213465f",
+          "inputFingerprint": "7af85f7ca37ee2d194c18223a89e42633274f4b2002f7ffd3a351dbaa2d54d35",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "bfbcc110-2b7f-4e52-abd3-27a811ff8d46"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "c2630698-2ddb-459a-b6ec-acc310702f8a",
+        "scope": "project",
+        "report": "D:\\TRADING\\videos\\orb-salah-vs-benar\\.hyperframes\\artifacts\\checks\\c2630698-2ddb-459a-b6ec-acc310702f8a.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 3000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1796467250225,
+        "contentHash": "134ac8f17692262bc2cc69e56706d4091fb932274f1d10d54434e6212eac07df",
+        "revision": null,
+        "inputFingerprint": "4803cd605e59c159892156e2cc94d4e23d0c4d62c675518de366c27910eefefd",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "57bf67f4-42e1-4f16-a667-c33b2880cb28",
+      "id": "6b9ebd4e-0459-4e6e-ac24-7ce20950b9ff-2"
+    },
+    "revisions": {
+      "dd4072db-9348-4615-905e-d100d213465f": [
+        {
+          "scope": "full",
+          "id": "02a5af7c-401c-4b92-bb1d-2b82897b91e0-0",
+          "time": 6,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796467318643,
+          "contentHash": "2f1b9c35eee875fa333f5914eaba9e83a9720b83faf21974222a04f96c4b5411",
+          "revision": "dd4072db-9348-4615-905e-d100d213465f",
+          "inputFingerprint": "7af85f7ca37ee2d194c18223a89e42633274f4b2002f7ffd3a351dbaa2d54d35",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "bfbcc110-2b7f-4e52-abd3-27a811ff8d46"
+        },
+        {
+          "scope": "full",
+          "id": "02a5af7c-401c-4b92-bb1d-2b82897b91e0-1",
+          "time": 19,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796467318643,
+          "contentHash": "fa40e5a4a9d9ecd093da23baac59bf90dbfa33152ce5519a52543387db56c523",
+          "revision": "dd4072db-9348-4615-905e-d100d213465f",
+          "inputFingerprint": "7af85f7ca37ee2d194c18223a89e42633274f4b2002f7ffd3a351dbaa2d54d35",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "bfbcc110-2b7f-4e52-abd3-27a811ff8d46"
+        },
+        {
+          "scope": "full",
+          "id": "02a5af7c-401c-4b92-bb1d-2b82897b91e0-2",
+          "time": 35,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796467318643,
+          "contentHash": "85cf1650baa91e1b687692edfbaafad4d7b2d63f9920aafbb6fb273723fd0662",
+          "revision": "dd4072db-9348-4615-905e-d100d213465f",
+          "inputFingerprint": "7af85f7ca37ee2d194c18223a89e42633274f4b2002f7ffd3a351dbaa2d54d35",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "bfbcc110-2b7f-4e52-abd3-27a811ff8d46"
+        },
+        {
+          "scope": "full",
+          "id": "02a5af7c-401c-4b92-bb1d-2b82897b91e0-3",
+          "time": 48,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796467318644,
+          "contentHash": "344d942f62d68cdd494289f1f3a92a3bbbe90a2aae8de6d1a8a77decb62225d5",
+          "revision": "dd4072db-9348-4615-905e-d100d213465f",
+          "inputFingerprint": "7af85f7ca37ee2d194c18223a89e42633274f4b2002f7ffd3a351dbaa2d54d35",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "bfbcc110-2b7f-4e52-abd3-27a811ff8d46"
+        },
+        {
+          "scope": "full",
+          "id": "02a5af7c-401c-4b92-bb1d-2b82897b91e0-4",
+          "time": 50.44,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796467318644,
+          "contentHash": "ab5b5b8d06ba31542297495c42a7578f84bb2dde947c30be073a785e61ec21b7",
+          "revision": "dd4072db-9348-4615-905e-d100d213465f",
+          "inputFingerprint": "7af85f7ca37ee2d194c18223a89e42633274f4b2002f7ffd3a351dbaa2d54d35",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "bfbcc110-2b7f-4e52-abd3-27a811ff8d46"
+        }
+      ],
+      "57bf67f4-42e1-4f16-a667-c33b2880cb28": [
+        {
+          "scope": "full",
+          "id": "6b9ebd4e-0459-4e6e-ac24-7ce20950b9ff-0",
+          "image": "D:\\TRADING\\videos\\orb-salah-vs-benar\\.hyperframes\\artifacts\\snapshots\\152ded66-ec7c-4a41-96ea-fdca68df42cd\\frame-00-at-19s.png",
+          "time": 19,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796467399658,
+          "contentHash": "2cdbec339314739d416b85f98d00e1026bcf049c80199df9527231ed0f6da54b",
+          "revision": "57bf67f4-42e1-4f16-a667-c33b2880cb28",
+          "inputFingerprint": "07024bf8294022f18955c1dc45e36d32520eab4e216a5a47e916d39bcdc60115",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6b9ebd4e-0459-4e6e-ac24-7ce20950b9ff-1",
+          "image": "D:\\TRADING\\videos\\orb-salah-vs-benar\\.hyperframes\\artifacts\\snapshots\\152ded66-ec7c-4a41-96ea-fdca68df42cd\\frame-01-at-35s.png",
+          "time": 35,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796467399659,
+          "contentHash": "bf1a2c0d0bfbf18295362934088197021fefde5611c7343eb825c7a250f7b1e3",
+          "revision": "57bf67f4-42e1-4f16-a667-c33b2880cb28",
+          "inputFingerprint": "07024bf8294022f18955c1dc45e36d32520eab4e216a5a47e916d39bcdc60115",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6b9ebd4e-0459-4e6e-ac24-7ce20950b9ff-2",
+          "image": "D:\\TRADING\\videos\\orb-salah-vs-benar\\.hyperframes\\artifacts\\snapshots\\152ded66-ec7c-4a41-96ea-fdca68df42cd\\frame-02-at-50.44s.png",
+          "time": 50.44,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796467399661,
+          "contentHash": "ab5b5b8d06ba31542297495c42a7578f84bb2dde947c30be073a785e61ec21b7",
+          "revision": "57bf67f4-42e1-4f16-a667-c33b2880cb28",
+          "inputFingerprint": "07024bf8294022f18955c1dc45e36d32520eab4e216a5a47e916d39bcdc60115",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "649a63cc-94cc-486b-bcb9-45a134ad30c0",
+      "completedAt": 1796468393027,
+      "output": "D:\\TRADING\\videos\\orb-salah-vs-benar\\orb-salah-vs-benar.mp4",
+      "status": "completed",
+      "revision": "8b7abc86-2648-4a45-990f-21261a8f73ca"
+    },
+    "retainedRevisions": [
+      "8b7abc86-2648-4a45-990f-21261a8f73ca",
+      "57bf67f4-42e1-4f16-a667-c33b2880cb28"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

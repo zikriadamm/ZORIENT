@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Trading Desk · Realtime MT5 + Paper Demo</title>
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-group">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>AGY DESK</span>
+          <span class="badge-ro" title="100% Read-Only ke MT5 Live — semua order adalah simulasi lokal">DEMO SIM</span>
+        </div>
+
+        <div class="watchlist-pills" id="watchlistPills">
+          <button class="pill active" data-sym="XAUUSD">XAUUSD</button>
+          <button class="pill" data-sym="NAS100">NAS100</button>
+          <button class="pill" data-sym="US500">SP500</button>
+        </div>
+
+        <div class="search-wrap">
+          <input id="symbolSearch" type="text" placeholder="Cari simbol MT5..." autocomplete="off" />
+          <div id="searchDropdown" class="search-dropdown hidden"></div>
+        </div>
+
+        <div class="divider-v"></div>
+
+        <div class="tf-pills" id="tfPills">
+          <button class="tf-btn" data-tf="M1">M1</button>
+          <button class="tf-btn" data-tf="M5">M5</button>
+          <button class="tf-btn active" data-tf="M15">M15</button>
+          <button class="tf-btn" data-tf="H1">H1</button>
+          <button class="tf-btn" data-tf="H4">H4</button>
+          <button class="tf-btn" data-tf="D1">D1</button>
+        </div>
+      </div>
+
+      <div class="topbar-group">
+        <button id="btnAutoScan" class="btn-primary-sm" title="Jalankan Auto-Scan SMC + QT + CRT + SSMT">
+          Auto-Scan
+        </button>
+
+        <div id="feedBadge" class="status-pill live" title="Status Feed MT5 Realtime">● LIVE MT5</div>
+        <span id="clockWita" class="clock-wita">--:--:-- WITA</span>
+
+        <button id="btnTheme" class="btn-icon" title="Ganti Tema Dark Pro / Clean Light (iBall Cycle)">
+          ☀ Light
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN WORKSPACE -->
+    <div class="workspace">
+      <!-- LEFT DRAWING RAIL -->
+      <aside class="tool-rail">
+        <button class="tool-btn active" data-tool="pointer" title="Pointer & Geser Chart (Pan/Zoom)">
+          <span>✛</span><small>Geser</small>
+        </button>
+        <button class="tool-btn" data-tool="hline" title="Gambar Garis Horizontal SNR (klik di chart)">
+          <span>―</span><small>SNR</small>
+        </button>
+        <button class="tool-btn" data-tool="box" title="Gambar Kotak Zona OB/Demand/Supply (klik-seret)">
+          <span>▭</span><small>Zona</small>
+        </button>
+        <button class="tool-btn" data-tool="trendline" title="Gambar Trendline (klik-seret)">
+          <span>╱</span><small>Garis</small>
+        </button>
+        <div class="rail-spacer"></div>
+        <button id="btnFitChart" class="tool-btn" title="Auto-Fit Zoom Chart">
+          <span>⊡</span><small>Fit</small>
+        </button>
+        <button id="btnClearDrawings" class="tool-btn danger" title="Hapus Semua Gambar Manual">
+          <span>✕</span><small>Hapus</small>
+        </button>
+      </aside>
+
+      <!-- CENTER: CHART + BOTTOM DOCK -->
+      <main class="center-col">
+        <!-- Layer Toggles & Status Subbar -->
+        <div class="chart-layerbar">
+          <div class="layer-toggles" id="layerToggles">
+            <button class="layer-btn active" data-layer="ema" title="EMA 20 & EMA 50">EMA</button>
+            <button class="layer-btn active" data-layer="vwap" title="Session VWAP">VWAP</button>
+            <button class="layer-btn active" data-layer="smc" title="Order Block, FVG & C.E 50%">OB/FVG</button>
+            <button class="layer-btn active" data-layer="struct" title="BOS, CHoCH, BSL, SSL & TDO">BOS/KEY</button>
+            <button class="layer-btn active" data-layer="qt" title="Quarterly Theory Q1-Q4">QT Q1-Q4</button>
+            <button class="layer-btn active" data-layer="crt" title="Candle Range Theory (CRH/50%/CRL)">CRT</button>
+            <button class="layer-btn active" data-layer="cup" title="Cup & Handle Breakout + Target 100%">Cup&amp;H</button>
+            <button class="layer-btn active" data-layer="otepoc" title="ICT OTE (0.62-0.79 / 0.705) + Volume Profile PoC">OTE/PoC</button>
+            <button class="layer-btn active" data-layer="orderflow" title="Order Flow: Tick Delta, CVD & Absorption">OrderFlow</button>
+            <button class="layer-btn active" data-layer="scenario" title="Panah Skenario & Kotak R:R">Skenario</button>
+          </div>
+          <div class="infobar-badges">
+            <span id="ssmtBadge" class="mini-badge neutral">SSMT: Memuat...</span>
+            <span id="ofBadge" class="mini-badge neutral">OF: -</span>
+            <span id="oteBadge" class="mini-badge neutral">OTE: -</span>
+            <span id="crtBadge" class="mini-badge neutral">CRT: -</span>
+            <span id="cupBadge" class="mini-badge neutral hidden">Cup&amp;H</span>
+            <span id="qtBadge" class="mini-badge neutral">QT: -</span>
+            <button id="btnToggleAiCard" class="mini-btn" title="Tampilkan / Sembunyikan Kartu Catatan Analisa AI">Catatan AI ▾</button>
+          </div>
+        </div>
+
+        <!-- Info Strip above Canvas -->
+        <div class="chart-infobar">
+          <div id="ohlcReadout" class="ohlc-readout">Memuat data live MT5...</div>
+        </div>
+
+        <!-- Stale Warning Banner (Hidden when LIVE) -->
+        <div id="staleBanner" class="stale-banner hidden"></div>
+
+        <!-- Chart Canvas Stage -->
+        <div class="chart-stage" id="chartStage">
+          <canvas id="mainChart"></canvas>
+
+          <!-- Floating AI Analysis Summary Overlay Card -->
+          <div id="aiOverlayCard" class="ai-card hidden">
+            <div class="ai-card-header">
+              <div class="ai-card-title-wrap">
+                <span id="aiSourceTag" class="ai-source-tag">AI CHAT</span>
+                <strong id="aiTitle">-</strong>
+              </div>
+              <div class="ai-card-actions">
+                <span id="aiBiasBadge" class="bias-pill neutral">NEUTRAL</span>
+                <button id="btnCloseAiCard" class="icon-x" title="Sembunyikan">×</button>
+              </div>
+            </div>
+            <div id="aiTime" class="ai-time">-</div>
+            <ul id="aiNotesList" class="ai-notes"></ul>
+            <div id="aiRrRow" class="ai-rr-row hidden">
+              <span id="aiRrText"></span>
+              <button id="btnCopyPlanToTicket" class="mini-btn accent">Pasang Limit Demo →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM DOCK: POSITIONS / PENDING / JOURNAL / LIVE MT5 RO -->
+        <section class="bottom-dock">
+          <div class="dock-tabs">
+            <button class="dock-tab active" data-tab="open">Posisi Demo (<span id="countOpen">0</span>)</button>
+            <button class="dock-tab" data-tab="pending">Pending (<span id="countPending">0</span>)</button>
+            <button class="dock-tab" data-tab="history">Riwayat &amp; Jurnal (<span id="countClosed">0</span>)</button>
+            <button class="dock-tab" data-tab="stats">Statistik &amp; Equity</button>
+            <button id="btnCloseAll" class="act-btn close dock-close-all" type="button" title="Tutup semua posisi demo aktif &amp; batalkan semua pending order">Close All</button>
+            <button class="dock-tab ro-tab" data-tab="live_mt5">Live MT5 (Read-Only)</button>
+          </div>
+
+          <div class="dock-body">
+            <!-- Open Demo Positions -->
+            <div class="dock-pane active" id="pane-open">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Simbol</th>
+                    <th>Arah</th>
+                    <th>Lot</th>
+                    <th>Entry</th>
+                    <th>Live</th>
+                    <th>SL</th>
+                    <th>TP</th>
+                    <th>Setup</th>
+                    <th>Floating P&amp;L</th>
+                    <th>Aksi Cepat</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyOpen"></tbody>
+              </table>
+            </div>
+
+            <!-- Pending Orders -->
+            <div class="dock-pane" id="pane-pending">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Simbol</th>
+                    <th>Tipe</th>
+                    <th>Lot</th>
+                    <th>Harga Trigger</th>
+                    <th>SL</th>
+                    <th>TP</th>
+                    <th>Setup</th>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyPending"></tbody>
+              </table>
+            </div>
+
+            <!-- Closed History / Journal -->
+            <div class="dock-pane" id="pane-history">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Simbol</th>
+                    <th>Arah</th>
+                    <th>Lot</th>
+                    <th>Entry</th>
+                    <th>Close</th>
+                    <th>Alasan</th>
+                    <th>Setup</th>
+                    <th>Realized P&amp;L</th>
+                    <th>Waktu Close</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyHistory"></tbody>
+              </table>
+            </div>
+
+            <!-- Stats & Equity Curve -->
+            <div class="dock-pane" id="pane-stats">
+              <div class="stats-layout">
+                <div class="stats-kpis" id="statsKpis"></div>
+                <div class="equity-wrap">
+                  <div class="equity-title">Kurva Equity Demo</div>
+                  <canvas id="equityCanvas" height="105"></canvas>
+                </div>
+                <div class="setup-breakdown" id="setupBreakdown"></div>
+              </div>
+            </div>
+
+            <!-- Optional Read-Only Live MT5 Tab -->
+            <div class="dock-pane" id="pane-live_mt5">
+              <div class="ro-header">
+                <span class="ro-notice">🔒 MODE 100% READ-ONLY — Hanya untuk memantau akun live MT5 (eksekusi &amp; close tetap di aplikasi MT5).</span>
+                <button id="btnRefreshLiveMt5" class="mini-btn">Refresh Live MT5</button>
+              </div>
+              <div id="liveMt5Summary" class="live-mt5-summary"></div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ticket</th>
+                    <th>Simbol</th>
+                    <th>Arah</th>
+                    <th>Lot</th>
+                    <th>Entry</th>
+                    <th>Live</th>
+                    <th>SL</th>
+                    <th>TP</th>
+                    <th>Profit</th>
+                    <th>Waktu</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyLiveMt5"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT PANEL: DEMO ACCOUNT & ORDER TICKET -->
+      <aside class="right-panel">
+        <!-- Demo Account Card -->
+        <div class="panel-section">
+          <div class="panel-header">
+            <span class="panel-title">Akun Demo Simulasi</span>
+            <button id="btnOpenResetModal" class="mini-btn">Atur / Reset</button>
+          </div>
+          <div class="acc-grid">
+            <div class="acc-stat">
+              <span class="label">Balance</span>
+              <strong id="accBalance" class="mono">-</strong>
+            </div>
+            <div class="acc-stat">
+              <span class="label">Equity</span>
+              <strong id="accEquity" class="mono">-</strong>
+            </div>
+            <div class="acc-stat">
+              <span class="label">Floating P&amp;L</span>
+              <strong id="accFloating" class="mono">0.00</strong>
+            </div>
+            <div class="acc-stat">
+              <span class="label">Free Margin</span>
+              <strong id="accFreeMargin" class="mono">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Ticket -->
+        <div class="panel-section ticket-section">
+          <div class="panel-header">
+            <span class="panel-title" id="ticketSymbolTitle">Entry Demo · XAUUSD</span>
+            <span id="ticketSpread" class="mono muted">Spread -</span>
+          </div>
+
+          <!-- Live Bid / Ask Split Quote -->
+          <div class="quote-split">
+            <button id="btnQuickSell" class="quote-box sell" type="button">
+              <span class="q-label">SELL (Bid)</span>
+              <strong id="liveBid" class="mono q-price">-</strong>
+            </button>
+            <button id="btnQuickBuy" class="quote-box buy" type="button">
+              <span class="q-label">BUY (Ask)</span>
+              <strong id="liveAsk" class="mono q-price">-</strong>
+            </button>
+          </div>
+
+          <!-- Visual Chart Order Drag Buttons -->
+          <div class="visual-order-row">
+            <button id="btnVisualBuy" class="visual-btn buy" type="button" title="Munculkan garis BUY Limit, SL & TP yang bisa digeser di chart">↕ Garis BUY di Chart</button>
+            <button id="btnVisualSell" class="visual-btn sell" type="button" title="Munculkan garis SELL Limit, SL & TP yang bisa digeser di chart">↕ Garis SELL di Chart</button>
+          </div>
+
+          <!-- Order Type Tabs -->
+          <div class="seg-tabs" id="orderTypeTabs">
+            <button class="seg-btn active" data-otype="MARKET">Market</button>
+            <button class="seg-btn" data-otype="LIMIT">Limit</button>
+            <button class="seg-btn" data-otype="STOP">Stop</button>
+          </div>
+
+          <!-- Pending Trigger Price (Only for Limit/Stop) -->
+          <div class="field-row hidden" id="rowTriggerPrice">
+            <label for="inputTrigger">Harga Entry (Trigger)</label>
+            <input id="inputTrigger" type="number" step="any" placeholder="Harga pending..." />
+          </div>
+
+          <!-- Lot Size + Auto Risk % -->
+          <div class="field-row">
+            <div class="label-between">
+              <label for="inputLot">Volume (Lot)</label>
+              <div class="risk-chips">
+                <button type="button" class="chip" data-risk="0.5">0.5%</button>
+                <button type="button" class="chip" data-risk="1">1%</button>
+                <button type="button" class="chip" data-risk="2">2%</button>
+              </div>
+            </div>
+            <input id="inputLot" type="number" step="0.01" min="0.01" value="0.01" />
+          </div>
+
+          <!-- SL & TP -->
+          <div class="field-grid-2">
+            <div class="field-row">
+              <label for="inputSL">Stop Loss (SL)</label>
+              <input id="inputSL" type="number" step="any" placeholder="Opsional" />
+            </div>
+            <div class="field-row">
+              <label for="inputTP">Take Profit (TP)</label>
+              <input id="inputTP" type="number" step="any" placeholder="Opsional" />
+            </div>
+          </div>
+
+          <!-- Setup Tag & Notes -->
+          <div class="field-row">
+            <label for="inputSetupTag">Tag Setup (Jurnal)</label>
+            <select id="inputSetupTag">
+              <option value="QT Q3 Ekspansi">QT Q3 Ekspansi</option>
+              <option value="OTE 0.705 + PoC">OTE 0.705 + PoC</option>
+              <option value="CRT Turtle Soup">CRT Turtle Soup</option>
+              <option value="SSMT Divergence">SSMT Divergence</option>
+              <option value="OB / FVG C.E">OB / FVG C.E 50%</option>
+              <option value="BOS / CHoCH">BOS / CHoCH</option>
+              <option value="Cup & Handle 100%">Cup &amp; Handle 100%</option>
+              <option value="Order Flow Absorption">Order Flow Absorption</option>
+              <option value="Breakout / Scalp">Breakout / Scalp</option>
+            </select>
+          </div>
+
+          <!-- Live Risk / Reward Preview -->
+          <div class="rr-preview" id="rrPreview">
+            <span>Est. Risiko: <strong id="estRisk">-</strong></span>
+            <span>R:R: <strong id="estRR">-</strong></span>
+          </div>
+
+          <!-- Soft Risk Guardrail Warning (Never Blocks!) -->
+          <div id="riskWarningBox" class="risk-warning hidden"></div>
+
+          <!-- Execute Buttons -->
+          <div class="exec-btns">
+            <button id="btnPlaceSell" class="btn-sell" type="button">SELL DEMO</button>
+            <button id="btnPlaceBuy" class="btn-buy" type="button">BUY DEMO</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET / CONFIGURE DEMO ACCOUNT -->
+  <div id="modalReset" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>Pengaturan / Reset Akun Demo</strong>
+        <button class="icon-x" data-close-modal="modalReset">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-sm">Reset akan menghapus seluruh riwayat posisi demo dan memulai ulang kurva equity.</p>
+        <div class="field-row">
+          <label for="resetBalance">Saldo Awal</label>
+          <input id="resetBalance" type="number" value="1000" min="10" step="100" />
+        </div>
+        <div class="field-grid-2">
+          <div class="field-row">
+            <label for="resetCurrency">Mata Uang</label>
+            <select id="resetCurrency">
+              <option value="USC">USC (Cent · VT Markets)</option>
+              <option value="USD">USD (Standard / Prop)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="resetLeverage">Leverage</label>
+            <select id="resetLeverage">
+              <option value="2000">1:2000</option>
+              <option value="500">1:500</option>
+              <option value="100">1:100</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="mini-btn" data-close-modal="modalReset">Batal</button>
+        <button id="btnConfirmReset" class="btn-primary-sm">Simpan &amp; Reset Saldo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MODIFY SL / TP -->
+  <div id="modalModify" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong id="modifyTitle">Ubah SL / TP</strong>
+        <button class="icon-x" data-close-modal="modalModify">×</button>
+      </div>
+      <div class="modal-body">
+        <input id="modifyPosId" type="hidden" />
+        <div class="field-grid-2">
+          <div class="field-row">
+            <label for="modifySL">Stop Loss (SL)</label>
+            <input id="modifySL" type="number" step="any" placeholder="Kosong = hapus" />
+          </div>
+          <div class="field-row">
+            <label for="modifyTP">Take Profit (TP)</label>
+            <input id="modifyTP" type="number" step="any" placeholder="Kosong = hapus" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="mini-btn" data-close-modal="modalModify">Batal</button>
+        <button id="btnConfirmModify" class="btn-primary-sm">Simpan SL/TP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script src="/static/chart_engine.js?v=13"></script>
+  <script src="/static/app.js?v=13"></script>
+</body>
+</html>

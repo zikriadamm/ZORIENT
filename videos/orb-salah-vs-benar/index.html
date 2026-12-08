@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>5-Minute ORB: Entry Salah vs Entry Benar</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #070b12;
+        color: #f1f5f9;
+        font-family: Oswald, sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #070b12;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 56px 72px;
+      }
+
+      /* Persistent Background Decoratives */
+      .bg-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+        background-size: 96px 96px;
+      }
+      .bg-glow-left {
+        position: absolute;
+        left: -180px;
+        top: -180px;
+        width: 820px;
+        height: 820px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 70%);
+      }
+      .bg-glow-right {
+        position: absolute;
+        right: -180px;
+        bottom: -220px;
+        width: 860px;
+        height: 860px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0) 70%);
+      }
+      .reg-mark {
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        border-color: rgba(148, 163, 184, 0.25);
+        border-style: solid;
+      }
+      .reg-tl { top: 28px; left: 28px; border-width: 2px 0 0 2px; }
+      .reg-tr { top: 28px; right: 28px; border-width: 2px 2px 0 0; }
+      .reg-bl { bottom: 28px; left: 28px; border-width: 0 0 2px 2px; }
+      .reg-br { bottom: 28px; right: 28px; border-width: 0 2px 2px 0; }
+
+      /* Top Metadata Bar */
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 20px;
+        border-bottom: 2px solid rgba(148, 163, 184, 0.16);
+      }
+      .badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 22px;
+        border-radius: 9999px;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .pill-blue {
+        background: rgba(56, 189, 248, 0.14);
+        border: 2px solid rgba(56, 189, 248, 0.45);
+        color: #7dd3fc;
+      }
+      .pill-red {
+        background: rgba(244, 63, 94, 0.16);
+        border: 2px solid rgba(244, 63, 94, 0.55);
+        color: #fda4af;
+      }
+      .pill-green {
+        background: rgba(16, 185, 129, 0.16);
+        border: 2px solid rgba(16, 185, 129, 0.55);
+        color: #6ee7b7;
+      }
+      .meta-tag {
+        font-size: 22px;
+        color: #94a3b8;
+        font-weight: 700;
+      }
+
+      /* Scene 1 */
+      .s1-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 56px;
+        height: calc(100% - 90px);
+        align-items: center;
+      }
+      .s1-title {
+        font-size: 86px;
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        color: #f8fafc;
+        margin-bottom: 24px;
+      }
+      .s1-accent {
+        color: #34d399;
+      }
+      .s1-sub {
+        font-size: 30px;
+        line-height: 1.45;
+        color: #cbd5e1;
+        margin-bottom: 36px;
+        max-width: 780px;
+      }
+      .s1-rules {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .s1-rule-item {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 24px;
+        border-radius: 14px;
+        background: rgba(15, 23, 42, 0.85);
+        border: 2px solid rgba(148, 163, 184, 0.22);
+        font-size: 26px;
+        font-weight: 700;
+        color: #e2e8f0;
+      }
+      .rule-num {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: #0ea5e9;
+        color: #070b12;
+        font-weight: 900;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+      .diagram-panel {
+        background: rgba(15, 23, 42, 0.88);
+        border: 2px solid rgba(148, 163, 184, 0.24);
+        border-radius: 20px;
+        padding: 28px;
+        height: 760px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .panel-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      /* Scenes 2 & 3 Split Layout */
+      .trade-grid {
+        display: grid;
+        grid-template-columns: 1.52fr 0.98fr;
+        gap: 36px;
+        height: calc(100% - 92px);
+        padding-top: 28px;
+      }
+      .chart-box {
+        background: rgba(11, 17, 29, 0.94);
+        border: 2px solid rgba(148, 163, 184, 0.22);
+        border-radius: 20px;
+        padding: 24px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+      }
+      .chart-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .chart-pair {
+        font-size: 28px;
+        font-weight: 900;
+        color: #f8fafc;
+      }
+      .chart-tf {
+        font-size: 22px;
+        color: #94a3b8;
+        font-weight: 700;
+      }
+      .checklist-col {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        justify-content: center;
+      }
+      .check-card {
+        padding: 22px 26px;
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 2px solid rgba(148, 163, 184, 0.2);
+      }
+      .check-card-bad {
+        border-color: rgba(244, 63, 94, 0.5);
+        background: rgba(136, 19, 55, 0.22);
+      }
+      .check-card-good {
+        border-color: rgba(16, 185, 129, 0.5);
+        background: rgba(6, 78, 59, 0.24);
+      }
+      .check-head {
+        font-size: 26px;
+        font-weight: 900;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .text-bad { color: #fda4af; }
+      .text-good { color: #6ee7b7; }
+      .check-desc {
+        font-size: 22px;
+        line-height: 1.4;
+        color: #cbd5e1;
+        font-weight: 400;
+      }
+      .outcome-banner {
+        margin-top: 8px;
+        padding: 22px 26px;
+        border-radius: 16px;
+        font-size: 28px;
+        font-weight: 900;
+        text-align: center;
+      }
+      .banner-bad {
+        background: #be123c;
+        color: #fff1f2;
+        border: 2px solid #fda4af;
+      }
+      .banner-good {
+        background: #047857;
+        color: #ecfdf5;
+        border: 2px solid #6ee7b7;
+      }
+
+      /* Scene 4 Summary */
+      .s4-wrap {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: calc(100% - 92px);
+        padding-top: 28px;
+      }
+      .s4-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .score-card {
+        border-radius: 22px;
+        padding: 36px 40px;
+        border: 2px solid;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .score-bad {
+        background: rgba(136, 19, 55, 0.22);
+        border-color: rgba(244, 63, 94, 0.55);
+      }
+      .score-good {
+        background: rgba(6, 78, 59, 0.26);
+        border-color: rgba(16, 185, 129, 0.6);
+      }
+      .score-label {
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .score-big {
+        font-size: 76px;
+        font-weight: 900;
+        line-height: 1.05;
+      }
+      .score-stats {
+        font-size: 24px;
+        color: #e2e8f0;
+        line-height: 1.5;
+      }
+      .sop-bar {
+        background: rgba(15, 23, 42, 0.92);
+        border: 2px solid rgba(56, 189, 248, 0.4);
+        border-radius: 18px;
+        padding: 28px 36px;
+      }
+      .sop-title {
+        font-size: 24px;
+        font-weight: 900;
+        color: #7dd3fc;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 18px;
+      }
+      .sop-items {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      .sop-item {
+        background: rgba(30, 41, 59, 0.75);
+        border: 2px solid rgba(148, 163, 184, 0.22);
+        border-radius: 12px;
+        padding: 16px 18px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #f1f5f9;
+        line-height: 1.35;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-xn63"
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="79.5"
+    >
+      <!-- Persistent Background Decoratives -->
+      <div data-hf-id="hf-dej5" id="bg-layer" class="bg-layer" data-start="0" data-duration="79.5" data-track-index="0">
+        <div data-hf-id="hf-yqqm" class="bg-grid"></div>
+        <div data-hf-id="hf-tvab" class="bg-glow-left" id="glow-l"></div>
+        <div data-hf-id="hf-1o08" class="bg-glow-right" id="glow-r"></div>
+        <div data-hf-id="hf-0j1b" class="reg-mark reg-tl"></div>
+        <div data-hf-id="hf-hr7l" class="reg-mark reg-tr"></div>
+        <div data-hf-id="hf-cxk9" class="reg-mark reg-bl"></div>
+        <div data-hf-id="hf-gs6v" class="reg-mark reg-br"></div>
+      </div>
+
+      <!-- SCENE 1: KONSEP & ANATOMI (0s - 16s) -->
+      <section data-hf-id="hf-9y9i" id="scene-1" class="clip" data-start="0" data-duration="16" data-track-index="1">
+        <div data-hf-id="hf-4qrd" class="top-bar">
+          <span data-hf-id="hf-yukv" class="badge-pill pill-blue s1-in">Pelajaran 1 · Anatomi Metode</span>
+          <span data-hf-id="hf-6alp" class="meta-tag mono s1-in">5-MINUTE ORB · DATA RIIL MT5 (2025–2026)</span>
+        </div>
+        <div data-hf-id="hf-glqx" class="s1-grid">
+          <div data-hf-id="hf-yeow">
+            <h1 data-hf-id="hf-korm" class="s1-title s1-in">Cara Entry <span data-hf-id="hf-589f" class="s1-accent">5-Minute ORB</span></h1>
+            <p data-hf-id="hf-803w" class="s1-sub s1-in">
+              Aturan mentah di TikTok mudah terjebak fakeout saat market open. Lihat perbedaan eksekusi yang salah vs yang benar.
+            </p>
+            <div data-hf-id="hf-g6my" class="s1-rules">
+              <div data-hf-id="hf-n3l6" class="s1-rule-item s1-rule">
+                <span data-hf-id="hf-ptxk" class="rule-num mono">1</span>
+                <span data-hf-id="hf-t01a">Tunggu 1 candle M5 pertama saat sesi buka tutup sempurna</span>
+              </div>
+              <div data-hf-id="hf-hzn2" class="s1-rule-item s1-rule">
+                <span data-hf-id="hf-on0h" class="rule-num mono">2</span>
+                <span data-hf-id="hf-pztj">Pasang SL di ujung ekor seberang (risiko terukur 1R)</span>
+              </div>
+              <div data-hf-id="hf-idy3" class="s1-rule-item s1-rule">
+                <span data-hf-id="hf-p1bi" class="rule-num mono">3</span>
+                <span data-hf-id="hf-jp6y">Kunci Break-Even di 1:1, lalu incar Target TP 1:3 (3R)</span>
+              </div>
+            </div>
+          </div>
+
+          <div data-hf-id="hf-pm8r" class="diagram-panel s1-panel">
+            <div data-hf-id="hf-04ae" class="panel-title mono">Anatomi 1 Candle Pembuka (Contoh BUY)</div>
+            <svg data-hf-id="hf-ngex" id="svg-anatomy" viewBox="0 0 740 620" width="100%" height="620">
+              <!-- Price level horizontal lines -->
+              <path data-hf-id="hf-8ce6" id="ana-tp-line" d="M 110 80 L 680 80" stroke="#34d399" stroke-width="3" stroke-dasharray="10 8" fill="none" />
+              <path data-hf-id="hf-jov5" id="ana-be-line" d="M 110 280 L 680 280" stroke="#fbbf24" stroke-width="3" stroke-dasharray="10 8" fill="none" />
+              <path data-hf-id="hf-8v1u" id="ana-entry-line" d="M 110 380 L 680 380" stroke="#38bdf8" stroke-width="4" fill="none" />
+              <path data-hf-id="hf-zf5x" id="ana-sl-line" d="M 110 480 L 680 480" stroke="#fb7185" stroke-width="4" fill="none" />
+
+              <!-- Opening M5 Candle -->
+              <line data-hf-id="hf-x4u0" id="ana-wick" x1="220" y1="360" x2="220" y2="480" stroke="#34d399" stroke-width="6" stroke-linecap="round" />
+              <rect data-hf-id="hf-j8w6" id="ana-body" x="192" y="380" width="56" height="82" rx="4" fill="#10b981" stroke="#6ee7b7" stroke-width="2" />
+
+              <!-- Simulated upward path -->
+              <path data-hf-id="hf-e18n" id="ana-price-path" d="M 220 380 L 320 330 L 390 278 L 460 355 L 550 210 L 640 80" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+              <!-- Labels -->
+              <text data-hf-id="hf-7ue8" x="115" y="66" fill="#6ee7b7" font-family="JetBrains Mono" font-size="22" font-weight="700">TARGET TP 1:3 (+3R)</text>
+              <text data-hf-id="hf-d3fe" x="115" y="266" fill="#fde047" font-family="JetBrains Mono" font-size="22" font-weight="700">TRIGGER AUTO-BE 1:1 (+1R)</text>
+              <text data-hf-id="hf-3vk1" x="275" y="366" fill="#7dd3fc" font-family="JetBrains Mono" font-size="22" font-weight="700">ENTRY BUY (Close Candle M5)</text>
+              <text data-hf-id="hf-1pzq" x="275" y="512" fill="#fda4af" font-family="JetBrains Mono" font-size="22" font-weight="700">STOP LOSS di Ekor Bawah (-1R)</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: ENTRY YANG SALAH (16s - 37.5s) -->
+      <section data-hf-id="hf-rbvx" id="scene-2" class="clip" data-start="16" data-duration="21.5" data-track-index="1">
+        <div data-hf-id="hf-0uod" class="top-bar">
+          <span data-hf-id="hf-s4eg" class="badge-pill pill-red s2-head">Entry Salah · Jebakan Fakeout</span>
+          <span data-hf-id="hf-ht0l" class="meta-tag mono s2-head">XAUUSD-STDc · M5 · 09:30 NY (22:30 WITA)</span>
+        </div>
+        <div data-hf-id="hf-uc13" class="trade-grid">
+          <div data-hf-id="hf-3z9s" class="chart-box">
+            <div data-hf-id="hf-zppu" class="chart-header">
+              <span data-hf-id="hf-ozx0" class="chart-pair">XAUUSD-STDc · Tanpa Filter</span>
+              <span data-hf-id="hf-4hrz" class="chart-tf mono">0.10 Lot · Modal 1.000 USC</span>
+            </div>
+            <svg data-hf-id="hf-gr2d" id="svg-wrong" viewBox="0 0 1040 690" style="width: 100%; height: 670px;">
+              <!-- Subtle grid -->
+              <line data-hf-id="hf-ott3" x1="40" y1="160" x2="1000" y2="160" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+              <line data-hf-id="hf-gr7n" x1="40" y1="340" x2="1000" y2="340" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+              <line data-hf-id="hf-q8bz" x1="40" y1="520" x2="1000" y2="520" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+
+              <!-- EMA 200 Sloping DOWN above price -->
+              <path data-hf-id="hf-rqet" id="w-ema" d="M 50 90 Q 480 120 990 195" stroke="#38bdf8" stroke-width="5" fill="none" />
+              <text data-hf-id="hf-s3gu" id="w-ema-lbl" x="760" y="142" fill="#7dd3fc" font-family="JetBrains Mono" font-size="22" font-weight="700">EMA 200 (Turun)</text>
+
+              <!-- Pre-open bearish candles (x = 90..330) -->
+              <g data-hf-id="hf-fj6j" id="w-pre-candles">
+                <line data-hf-id="hf-qng2" x1="110" y1="220" x2="110" y2="320" stroke="#fb7185" stroke-width="4" />
+                <rect data-hf-id="hf-gcwi" x="96" y="240" width="28" height="60" rx="2" fill="#f43f5e" />
+
+                <line data-hf-id="hf-0r9n" x1="175" y1="270" x2="175" y2="380" stroke="#fb7185" stroke-width="4" />
+                <rect data-hf-id="hf-q6hs" x="161" y="295" width="28" height="65" rx="2" fill="#f43f5e" />
+
+                <line data-hf-id="hf-y60c" x1="240" y1="330" x2="240" y2="420" stroke="#34d399" stroke-width="4" />
+                <rect data-hf-id="hf-pjce" x="226" y="348" width="28" height="44" rx="2" fill="#10b981" />
+
+                <line data-hf-id="hf-dch0" x1="305" y1="355" x2="305" y2="475" stroke="#fb7185" stroke-width="4" />
+                <rect data-hf-id="hf-yyg5" x="291" y="370" width="28" height="82" rx="2" fill="#f43f5e" />
+              </g>
+
+              <!-- 09:30 NY Pinbar Candle (x=385): huge wick + wide 28pt range! -->
+              <g data-hf-id="hf-86x0" id="w-orb-candle">
+                <line data-hf-id="hf-e9ot" x1="385" y1="215" x2="385" y2="545" stroke="#34d399" stroke-width="5" />
+                <rect data-hf-id="hf-fboi" x="369" y="370" width="32" height="85" rx="3" fill="#10b981" stroke="#6ee7b7" stroke-width="2" />
+              </g>
+              <text data-hf-id="hf-i315" id="w-orb-lbl" x="412" y="238" fill="#fda4af" font-family="JetBrains Mono" font-size="20" font-weight="700">Ekor Panjang (Body 24%)</text>
+
+              <!-- Entry & Wide SL lines -->
+              <path data-hf-id="hf-livf" id="w-entry-line" d="M 385 370 L 980 370" stroke="#f8fafc" stroke-width="3" stroke-dasharray="8 8" fill="none" />
+              <text data-hf-id="hf-yfes" id="w-entry-lbl" x="425" y="354" fill="#f8fafc" font-family="JetBrains Mono" font-size="21" font-weight="700">BUY BUTA DI PUCUK (09:35 NY)</text>
+
+              <path data-hf-id="hf-ofxf" id="w-sl-line" d="M 80 545 L 980 545" stroke="#f43f5e" stroke-width="4" fill="none" />
+              <text data-hf-id="hf-mu6m" id="w-sl-lbl" x="80" y="578" fill="#fda4af" font-family="JetBrains Mono" font-size="21" font-weight="700">SL LEBAR 28 Poin (-280 USC!)</text>
+
+              <!-- Post-entry crash candles hitting SL -->
+              <g data-hf-id="hf-71tv" id="w-post-1">
+                <line data-hf-id="hf-1xtn" x1="470" y1="355" x2="470" y2="445" stroke="#fb7185" stroke-width="4" />
+                <rect data-hf-id="hf-ufs7" x="456" y="372" width="28" height="58" rx="2" fill="#f43f5e" />
+              </g>
+              <g data-hf-id="hf-w6c8" id="w-post-2">
+                <line data-hf-id="hf-milj" x1="555" y1="415" x2="555" y2="505" stroke="#fb7185" stroke-width="4" />
+                <rect data-hf-id="hf-y410" x="541" y="430" width="28" height="62" rx="2" fill="#f43f5e" />
+              </g>
+              <g data-hf-id="hf-z5lt" id="w-post-3">
+                <line data-hf-id="hf-a2va" x1="640" y1="470" x2="640" y2="590" stroke="#fb7185" stroke-width="4" />
+                <rect data-hf-id="hf-1hui" x="626" y="490" width="28" height="86" rx="2" fill="#f43f5e" />
+              </g>
+              <g data-hf-id="hf-oa46" id="w-post-4">
+                <line data-hf-id="hf-q9px" x1="725" y1="540" x2="725" y2="650" stroke="#fb7185" stroke-width="4" />
+                <rect data-hf-id="hf-p3y4" x="711" y="560" width="28" height="72" rx="2" fill="#f43f5e" />
+              </g>
+
+              <!-- SL Impact Marker -->
+              <circle data-hf-id="hf-00dz" id="w-hit-dot" cx="640" cy="545" r="18" fill="#f43f5e" stroke="#fff1f2" stroke-width="4" />
+              <text data-hf-id="hf-b6a2" id="w-hit-txt" x="765" y="532" fill="#fda4af" font-family="Oswald" font-size="28" font-weight="700">KENA SL -280 USC!</text>
+            </svg>
+          </div>
+
+          <div data-hf-id="hf-3o8t" class="checklist-col">
+            <div data-hf-id="hf-gv0e" id="wc-1" class="check-card check-card-bad">
+              <div data-hf-id="hf-z4ii" class="check-head text-bad">1. Melawan Tren EMA 200</div>
+              <div data-hf-id="hf-d491" class="check-desc">Harga masih di bawah EMA 200 menurun. Sinyal BUY hanya pantulan palsu (Judas Swing).</div>
+            </div>
+            <div data-hf-id="hf-cwwd" id="wc-2" class="check-card check-card-bad">
+              <div data-hf-id="hf-aaqh" class="check-head text-bad">2. Candle Pinbar (Body &lt; 40%)</div>
+              <div data-hf-id="hf-e5yi" class="check-desc">Ekor atas panjang menandakan buyer gagal bertahan dan langsung ditekan seller.</div>
+            </div>
+            <div data-hf-id="hf-c58k" id="wc-3" class="check-card check-card-bad">
+              <div data-hf-id="hf-g9ot" class="check-head text-bad">3. SL Lebar &gt; 10 Poin</div>
+              <div data-hf-id="hf-osaq" class="check-desc">Candle 28 poin = risiko -280 USC di 0.10 lot. Dua kali kalah modal 1.000 USC langsung kritis.</div>
+            </div>
+            <div data-hf-id="hf-pmdk" class="outcome-banner banner-bad w-banner mono">
+              AKIBAT: HIT SL -280 USC → MARGIN CALL
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: ENTRY YANG BENAR (37.5s - 63s) -->
+      <section data-hf-id="hf-xn3h" id="scene-3" class="clip" data-start="37.5" data-duration="25.5" data-track-index="1">
+        <div data-hf-id="hf-21lg" class="top-bar">
+          <span data-hf-id="hf-ib8g" class="badge-pill pill-green s3-head">Entry Benar · Setup COMEX + Auto-BE</span>
+          <span data-hf-id="hf-ewls" class="meta-tag mono s3-head">XAUUSD-STDc · M5 · COMEX 08:20 NY (21:20 WITA)</span>
+        </div>
+        <div data-hf-id="hf-szrb" class="trade-grid">
+          <div data-hf-id="hf-74fc" class="chart-box">
+            <div data-hf-id="hf-erw6" class="chart-header">
+              <span data-hf-id="hf-7bbc" class="chart-pair">XAUUSD-STDc · Filter Lengkap</span>
+              <span data-hf-id="hf-5o8s" class="chart-tf mono">0.10 Lot · Risiko Terukur 60 USC</span>
+            </div>
+            <svg data-hf-id="hf-pej6" id="svg-right" viewBox="0 0 1040 690" style="width: 100%; height: 670px;">
+              <line data-hf-id="hf-iwhl" x1="40" y1="150" x2="1000" y2="150" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+              <line data-hf-id="hf-hhgx" x1="40" y1="330" x2="1000" y2="330" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+              <line data-hf-id="hf-bubd" x1="40" y1="510" x2="1000" y2="510" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+
+              <!-- EMA 200 Sloping UP below price -->
+              <path data-hf-id="hf-ft85" id="r-ema" d="M 50 615 Q 480 570 990 480" stroke="#38bdf8" stroke-width="5" fill="none" />
+              <text data-hf-id="hf-tu9w" id="r-ema-lbl" x="750" y="545" fill="#7dd3fc" font-family="JetBrains Mono" font-size="22" font-weight="700">EMA 200 (Naik)</text>
+
+              <!-- Pre-open bullish structure -->
+              <g data-hf-id="hf-pgya" id="r-pre-candles">
+                <line data-hf-id="hf-phvz" x1="110" y1="510" x2="110" y2="575" stroke="#34d399" stroke-width="4" />
+                <rect data-hf-id="hf-9h9p" x="96" y="522" width="28" height="40" rx="2" fill="#10b981" />
+
+                <line data-hf-id="hf-vycm" x1="175" y1="490" x2="175" y2="550" stroke="#fb7185" stroke-width="4" />
+                <rect data-hf-id="hf-bccb" x="161" y="502" width="28" height="32" rx="2" fill="#f43f5e" />
+
+                <line data-hf-id="hf-mtn5" x1="240" y1="465" x2="240" y2="530" stroke="#34d399" stroke-width="4" />
+                <rect data-hf-id="hf-vype" x="226" y="478" width="28" height="42" rx="2" fill="#10b981" />
+
+                <line data-hf-id="hf-294g" x1="305" y1="455" x2="305" y2="510" stroke="#34d399" stroke-width="4" />
+                <rect data-hf-id="hf-9uqs" x="291" y="465" width="28" height="35" rx="2" fill="#10b981" />
+              </g>
+
+              <!-- 08:20 NY COMEX Solid Bullish Candle (x=385): body 68%, SL 6 pts = 60 USC -->
+              <g data-hf-id="hf-1yxz" id="r-orb-candle">
+                <line data-hf-id="hf-kdyz" x1="385" y1="400" x2="385" y2="495" stroke="#34d399" stroke-width="5" />
+                <rect data-hf-id="hf-rab4" x="369" y="415" width="32" height="65" rx="3" fill="#10b981" stroke="#6ee7b7" stroke-width="2" />
+              </g>
+              <text data-hf-id="hf-elsz" id="r-orb-lbl" x="80" y="452" fill="#6ee7b7" font-family="JetBrains Mono" font-size="19" font-weight="700">Body 68% · 6 Poin</text>
+
+              <!-- Target & Entry Lines -->
+              <path data-hf-id="hf-4ad8" id="r-tp-line" d="M 80 175 L 980 175" stroke="#34d399" stroke-width="4" stroke-dasharray="10 8" fill="none" />
+              <text data-hf-id="hf-aa0x" id="r-tp-lbl" x="80" y="160" fill="#6ee7b7" font-family="JetBrains Mono" font-size="21" font-weight="700">TARGET TP 1:3 (+180 USC)</text>
+
+              <path data-hf-id="hf-gnbg" id="r-trig-line" d="M 80 335 L 980 335" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 8" fill="none" />
+              <text data-hf-id="hf-7qml" id="r-trig-lbl" x="80" y="320" fill="#fde047" font-family="JetBrains Mono" font-size="20" font-weight="700">TRIGGER BE 1:1 (+60 USC)</text>
+
+              <path data-hf-id="hf-dhf2" id="r-entry-line" d="M 80 415 L 980 415" stroke="#38bdf8" stroke-width="3" fill="none" />
+              <text data-hf-id="hf-1alq" id="r-entry-lbl" x="80" y="400" fill="#7dd3fc" font-family="JetBrains Mono" font-size="20" font-weight="700">BUY ENTRY (08:25 NY)</text>
+
+              <!-- Movable SL Group: starts at y=495 (80px below entry 415), slides UP to y=415 on BE! -->
+              <g data-hf-id="hf-62az" id="r-sl-group">
+                <line data-hf-id="hf-64vp" x1="385" y1="495" x2="980" y2="495" stroke="#fb7185" stroke-width="4" id="r-sl-stroke" />
+                <text data-hf-id="hf-wh98" x="430" y="528" fill="#fda4af" font-family="JetBrains Mono" font-size="21" font-weight="700" id="r-sl-text">SL AWAL: -60 USC</text>
+              </g>
+
+              <!-- Post-entry bullish surge -> 1:1 -> retest -> TP 1:3 -->
+              <g data-hf-id="hf-a7kc" id="r-post-1">
+                <line data-hf-id="hf-0qvq" x1="470" y1="360" x2="470" y2="425" stroke="#34d399" stroke-width="4" />
+                <rect data-hf-id="hf-gr8h" x="456" y="370" width="28" height="45" rx="2" fill="#10b981" />
+              </g>
+              <g data-hf-id="hf-l31z" id="r-post-2">
+                <line data-hf-id="hf-5jo6" x1="555" y1="315" x2="555" y2="380" stroke="#34d399" stroke-width="4" />
+                <rect data-hf-id="hf-987e" x="541" y="325" width="28" height="45" rx="2" fill="#10b981" />
+              </g>
+              <g data-hf-id="hf-h4xy" id="r-post-3">
+                <line data-hf-id="hf-i2uy" x1="640" y1="325" x2="640" y2="395" stroke="#fb7185" stroke-width="4" />
+                <rect data-hf-id="hf-fu9d" x="626" y="335" width="28" height="45" rx="2" fill="#f43f5e" />
+              </g>
+              <g data-hf-id="hf-pstt" id="r-post-4">
+                <line data-hf-id="hf-dpke" x1="725" y1="240" x2="725" y2="365" stroke="#34d399" stroke-width="4" />
+                <rect data-hf-id="hf-i4ss" x="711" y="255" width="28" height="95" rx="2" fill="#10b981" />
+              </g>
+              <g data-hf-id="hf-p160" id="r-post-5">
+                <line data-hf-id="hf-k9ig" x1="810" y1="160" x2="810" y2="270" stroke="#34d399" stroke-width="4" />
+                <rect data-hf-id="hf-oxnu" x="796" y="175" width="28" height="82" rx="2" fill="#10b981" />
+              </g>
+
+              <!-- BE Armed Badge & TP Hit Badge -->
+              <circle data-hf-id="hf-6dsp" id="r-be-dot" cx="555" cy="335" r="14" fill="#fbbf24" stroke="#fef08a" stroke-width="3" />
+              <text data-hf-id="hf-mz9l" id="r-be-badge" x="555" y="294" text-anchor="middle" fill="#fde047" font-family="Oswald" font-size="24" font-weight="700">GESER SL KE BE!</text>
+
+              <circle data-hf-id="hf-jy33" id="r-tp-dot" cx="810" cy="175" r="18" fill="#10b981" stroke="#ecfdf5" stroke-width="4" />
+              <text data-hf-id="hf-gvfm" id="r-tp-txt" x="810" y="134" text-anchor="middle" fill="#6ee7b7" font-family="Oswald" font-size="28" font-weight="700">HIT TP +180 USC!</text>
+            </svg>
+          </div>
+
+          <div data-hf-id="hf-ch3l" class="checklist-col">
+            <div data-hf-id="hf-yejd" id="rc-1" class="check-card check-card-good">
+              <div data-hf-id="hf-yuwa" class="check-head text-good">1. Jam COMEX 08:20 NY</div>
+              <div data-hf-id="hf-ipez" class="check-desc">Pukul 21:20 WITA saat likuiditas emas berjangka resmi masuk.</div>
+            </div>
+            <div data-hf-id="hf-2cne" id="rc-2" class="check-card check-card-good">
+              <div data-hf-id="hf-bnbu" class="check-head text-good">2. Searah EMA 200 + Body ≥ 40%</div>
+              <div data-hf-id="hf-0wb5" class="check-desc">Harga di atas EMA 200 naik dan candle hijau solid (body 68%).</div>
+            </div>
+            <div data-hf-id="hf-8id7" id="rc-3" class="check-card check-card-good">
+              <div data-hf-id="hf-3xyj" class="check-head text-good">3. SL Terukur ≤ 10 Poin (60 USC)</div>
+              <div data-hf-id="hf-utqb" class="check-desc">Lebar 6 poin hanya 6% dari modal 1.000 USC pada 0.10 lot.</div>
+            </div>
+            <div data-hf-id="hf-l0vo" id="rc-4" class="check-card check-card-good">
+              <div data-hf-id="hf-s0qe" class="check-head text-good">4. Auto-BE di 1:1 → TP 1:3</div>
+              <div data-hf-id="hf-z7ca" class="check-desc">Sentuh 1:1 geser SL ke Entry (risiko 0c), lalu panen +180 USC.</div>
+            </div>
+            <div data-hf-id="hf-1bvk" class="outcome-banner banner-good r-banner mono">
+              HASIL: TP PENUH +180 USC (+3R)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: HASIL AKUN 1.000 USC & SOP (63s - 79.5s) -->
+      <section data-hf-id="hf-i6l7" id="scene-4" class="clip" data-start="63" data-duration="16.5" data-track-index="1">
+        <div data-hf-id="hf-1naf" class="top-bar">
+          <span data-hf-id="hf-hsh6" class="badge-pill pill-blue s4-head">Bukti Backtest Akun 1.000 USC · 0.10 Lot</span>
+          <span data-hf-id="hf-m0ds" class="meta-tag mono s4-head">95.000 BAR M5 MT5 VT MARKETS (AGU 2025 – DES 2026)</span>
+        </div>
+        <div data-hf-id="hf-qcj2" class="s4-wrap">
+          <div data-hf-id="hf-1rcn" class="s4-cards">
+            <div data-hf-id="hf-omn5" class="score-card score-bad s4-card">
+              <div data-hf-id="hf-0guh" class="score-label text-bad">Cara Salah · Mentah 09:30 NY</div>
+              <div data-hf-id="hf-ljce" class="score-big mono text-bad" id="cnt-bad">1,000 USC</div>
+              <div data-hf-id="hf-f1vx" class="score-stats">
+                Sempat naik ke 1.907 USC lalu <strong data-hf-id="hf-thyv">Margin Call (-100%) pada 22 Des 2025</strong> akibat candle news lebar (-517 USC) dan 191x kena SL.
+              </div>
+            </div>
+
+            <div data-hf-id="hf-5y2r" class="score-card score-good s4-card">
+              <div data-hf-id="hf-0xc3" class="score-label text-good">Cara Benar · COMEX + Filter + Auto-BE</div>
+              <div data-hf-id="hf-j0rs" class="score-big mono text-good" id="cnt-good">1,000 USC</div>
+              <div data-hf-id="hf-kmo8" class="score-stats">
+                <strong data-hf-id="hf-h6x7">+225,4% ROI</strong> (29x TP · 35x BE · 50x SL). Saldo terendah cuma <strong data-hf-id="hf-eryx">854,5 USC</strong> dengan Max Drawdown hanya 266,6 USC.
+              </div>
+            </div>
+          </div>
+
+          <div data-hf-id="hf-chgy" class="sop-bar s4-sop">
+            <div data-hf-id="hf-gmqg" class="sop-title">SOP 4 Syarat Sebelum Klik Entry (Modal 1.000 USC · 0.10 Lot)</div>
+            <div data-hf-id="hf-zjwx" class="sop-items">
+              <div data-hf-id="hf-xan3" class="sop-item">1. Pakai Candle COMEX 08:20 NY (21:20 WITA) untuk Gold</div>
+              <div data-hf-id="hf-v5tg" class="sop-item">2. Wajib Searah EMA 200 pada Timeframe M5</div>
+              <div data-hf-id="hf-12nv" class="sop-item">3. Body Candle ≥ 40% &amp; Lebar SL ≤ 10 Poin (100 USC)</div>
+              <div data-hf-id="hf-p4e0" class="sop-item">4. Sentuh 1:1 Geser BE, Target TP 1:3 (Tutup EOD)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VOICEOVER NARRATION TRACKS (Indonesian) -->
+      <audio id="el-vo-1" src="assets/vo-1.mp3" data-start="0.3" data-duration="15.2" data-track-index="10" data-volume="1"></audio>
+      <audio id="el-vo-2" src="assets/vo-2.mp3" data-start="16.3" data-duration="20.6" data-track-index="10" data-volume="1"></audio>
+      <audio id="el-vo-3" src="assets/vo-3.mp3" data-start="37.8" data-duration="24.65" data-track-index="10" data-volume="1"></audio>
+      <audio id="el-vo-4" src="assets/vo-4.mp3" data-start="63.3" data-duration="15.35" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Ambient subtle glow pulse (finite repeat inside 79.5s)
+      tl.fromTo(
+        "#glow-l",
+        { scale: 0.96, opacity: 0.7 },
+        { scale: 1.05, opacity: 1, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 18 },
+        0
+      );
+      tl.fromTo(
+        "#glow-r",
+        { scale: 1.04, opacity: 0.7 },
+        { scale: 0.95, opacity: 1, duration: 4.5, ease: "sine.inOut", yoyo: true, repeat: 16 },
+        0
+      );
+
+      // Helper for SVG stroke draw
+      function prepStroke(selector) {
+        const el = document.querySelector(selector);
+        if (!el) return 0;
+        const len = el.getTotalLength();
+        el.style.strokeDasharray = `${len}`;
+        el.style.strokeDashoffset = `${len}`;
+        return len;
+      }
+
+      [
+        "#ana-tp-line", "#ana-be-line", "#ana-entry-line", "#ana-sl-line", "#ana-price-path",
+        "#w-ema", "#w-entry-line", "#w-sl-line",
+        "#r-ema", "#r-tp-line", "#r-trig-line", "#r-entry-line"
+      ].forEach(prepStroke);
+
+      // ============================
+      // SCENE 1 (0s - 16s)
+      // ============================
+      tl.fromTo(".s1-in", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.12, ease: "power3.out" }, 0.2);
+      tl.fromTo(".s1-rule", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.25, ease: "power3.out" }, 2.2);
+      tl.fromTo(".s1-panel", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.2);
+
+      tl.fromTo("#ana-wick", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 50%", duration: 0.5, ease: "power2.out" }, 3.4);
+      tl.fromTo("#ana-body", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 100%", duration: 0.6, ease: "power3.out" }, 3.6);
+
+      tl.to("#ana-entry-line", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 5.0);
+      tl.to("#ana-sl-line", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 6.4);
+      tl.to("#ana-be-line", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 8.6);
+      tl.to("#ana-tp-line", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 11.0);
+      tl.to("#ana-price-path", { strokeDashoffset: 0, duration: 2.6, ease: "power2.inOut" }, 11.4);
+
+      // Fade out Scene 1 inner content cleanly at 15.5s
+      tl.to("#scene-1 > div", { opacity: 0, duration: 0.4, ease: "power2.in" }, 15.5);
+
+      // ============================
+      // SCENE 2: SALAH (16s - 37.5s)
+      // ============================
+      const s2 = 16.0;
+      tl.fromTo(".s2-head", { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.1, ease: "power3.out" }, s2 + 0.15);
+      tl.to("#w-ema", { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, s2 + 1.8);
+      tl.fromTo("#w-ema-lbl", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, s2 + 2.6);
+      tl.fromTo("#w-pre-candles", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, s2 + 1.4);
+
+      // Pinbar 09:30 NY appears
+      tl.fromTo("#w-orb-candle", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 60%", duration: 0.7, ease: "power3.out" }, s2 + 5.2);
+      tl.fromTo("#w-orb-lbl", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, s2 + 6.0);
+
+      // Blind Buy & Wide SL lines
+      tl.to("#w-entry-line", { strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, s2 + 9.2);
+      tl.fromTo("#w-entry-lbl", { opacity: 0 }, { opacity: 1, duration: 0.35 }, s2 + 9.6);
+      tl.to("#w-sl-line", { strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, s2 + 10.2);
+      tl.fromTo("#w-sl-lbl", { opacity: 0 }, { opacity: 1, duration: 0.35 }, s2 + 10.6);
+
+      // Cards 1, 2 & 3
+      tl.fromTo("#wc-1", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, s2 + 2.8);
+      tl.fromTo("#wc-2", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, s2 + 6.2);
+      tl.fromTo("#wc-3", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, s2 + 9.8);
+
+      // Price crashes into SL
+      tl.fromTo("#w-post-1", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 0%", duration: 0.5, ease: "power2.out" }, s2 + 12.2);
+      tl.fromTo("#w-post-2", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 0%", duration: 0.5, ease: "power2.out" }, s2 + 13.0);
+      tl.fromTo("#w-post-3", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 0%", duration: 0.6, ease: "power3.out" }, s2 + 14.0);
+      tl.fromTo("#w-post-4", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 0%", duration: 0.5, ease: "power2.out" }, s2 + 15.0);
+
+      tl.fromTo("#w-hit-dot", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, transformOrigin: "50% 50%", duration: 0.4, ease: "power3.out" }, s2 + 15.4);
+      tl.fromTo("#w-hit-txt", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, s2 + 15.6);
+      tl.fromTo(".w-banner", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, s2 + 16.4);
+
+      tl.to("#scene-2 > div", { opacity: 0, duration: 0.4, ease: "power2.in" }, s2 + 21.0);
+
+      // ============================
+      // SCENE 3: BENAR (37.5s - 63s)
+      // ============================
+      const s3 = 37.5;
+      tl.fromTo(".s3-head", { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.1, ease: "power3.out" }, s3 + 0.15);
+      tl.to("#r-ema", { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, s3 + 2.2);
+      tl.fromTo("#r-ema-lbl", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, s3 + 3.0);
+      tl.fromTo("#r-pre-candles", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, s3 + 1.6);
+
+      // Solid COMEX 08:20 candle
+      tl.fromTo("#r-orb-candle", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 100%", duration: 0.7, ease: "power3.out" }, s3 + 4.8);
+      tl.fromTo("#r-orb-lbl", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, s3 + 5.4);
+
+      // Draw Entry, SL, Trigger 1:1, TP 1:3
+      tl.to("#r-entry-line", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, s3 + 6.4);
+      tl.fromTo("#r-entry-lbl", { opacity: 0 }, { opacity: 1, duration: 0.35 }, s3 + 6.8);
+      tl.fromTo("#r-sl-group", { opacity: 0 }, { opacity: 1, duration: 0.5 }, s3 + 7.2);
+      tl.to("#r-trig-line", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, s3 + 8.4);
+      tl.fromTo("#r-trig-lbl", { opacity: 0 }, { opacity: 1, duration: 0.35 }, s3 + 8.8);
+      tl.to("#r-tp-line", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, s3 + 9.4);
+      tl.fromTo("#r-tp-lbl", { opacity: 0 }, { opacity: 1, duration: 0.35 }, s3 + 9.8);
+
+      // Right checklist cards
+      tl.fromTo("#rc-1", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, s3 + 3.2);
+      tl.fromTo("#rc-2", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, s3 + 6.2);
+      tl.fromTo("#rc-3", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, s3 + 9.2);
+      tl.fromTo("#rc-4", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, s3 + 13.8);
+
+      // Price climbs to 1:1 -> BE ARMED!
+      tl.fromTo("#r-post-1", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 100%", duration: 0.55, ease: "power2.out" }, s3 + 11.4);
+      tl.fromTo("#r-post-2", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.out" }, s3 + 12.6);
+
+      tl.fromTo("#r-be-dot", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, transformOrigin: "50% 50%", duration: 0.4, ease: "power3.out" }, s3 + 13.4);
+      tl.fromTo("#r-be-badge", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, s3 + 13.6);
+
+      // SL group physically slides UP by -80px from SL (y=495) to Entry (y=415) & switches color/text!
+      const slState = { moved: 0 };
+      tl.fromTo(
+        "#r-sl-group",
+        { y: 0 },
+        { y: -80, duration: 1.0, ease: "power3.out" },
+        s3 + 14.2
+      );
+      tl.to(
+        slState,
+        {
+          moved: 1,
+          duration: 0.1,
+          onUpdate: () => {
+            const st = document.getElementById("r-sl-stroke");
+            const tx = document.getElementById("r-sl-text");
+            if (slState.moved >= 0.5) {
+              st.setAttribute("stroke", "#fbbf24");
+              tx.setAttribute("fill", "#fde047");
+              tx.textContent = "SL DIGESER KE BE (RISIKO 0 USC)";
+            } else {
+              st.setAttribute("stroke", "#fb7185");
+              tx.setAttribute("fill", "#fda4af");
+              tx.textContent = "SL AWAL: -60 USC";
+            }
+          }
+        },
+        s3 + 14.6
+      );
+
+      // Small retest held safely above BE, then surge to TP 1:3!
+      tl.fromTo("#r-post-3", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 0%", duration: 0.55, ease: "power2.out" }, s3 + 16.2);
+      tl.fromTo("#r-post-4", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 100%", duration: 0.7, ease: "power3.out" }, s3 + 17.6);
+      tl.fromTo("#r-post-5", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, transformOrigin: "50% 100%", duration: 0.65, ease: "power3.out" }, s3 + 18.8);
+
+      tl.fromTo("#r-tp-dot", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "power3.out" }, s3 + 19.6);
+      tl.fromTo("#r-tp-txt", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, s3 + 19.8);
+      tl.fromTo(".r-banner", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "power3.out" }, s3 + 20.6);
+
+      tl.to("#scene-3 > div", { opacity: 0, duration: 0.4, ease: "power2.in" }, s3 + 25.0);
+
+      // ============================
+      // SCENE 4: SUMMARY (63s - 79.5s)
+      // ============================
+      const s4 = 63.0;
+      tl.fromTo(".s4-head", { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.1, ease: "power3.out" }, s4 + 0.15);
+      tl.fromTo(".s4-card", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.25, ease: "power3.out" }, s4 + 0.6);
+
+      // Counting balance: Bad 1000 -> 0, Good 1000 -> 3254.5
+      const balBad = { v: 1000 };
+      const elBad = document.getElementById("cnt-bad");
+      tl.fromTo(
+        balBad,
+        { v: 1000 },
+        {
+          v: 0,
+          duration: 2.2,
+          ease: "power2.inOut",
+          onUpdate: () => {
+            elBad.textContent = `${Math.round(balBad.v).toLocaleString("id-ID")} USC`;
+          }
+        },
+        s4 + 3.2
+      );
+
+      const balGood = { v: 1000 };
+      const elGood = document.getElementById("cnt-good");
+      tl.fromTo(
+        balGood,
+        { v: 1000 },
+        {
+          v: 3254.5,
+          duration: 2.6,
+          ease: "power3.out",
+          onUpdate: () => {
+            elGood.textContent = `${balGood.v.toFixed(1).replace(".", ",")} USC`;
+          }
+        },
+        s4 + 6.4
+      );
+      tl.fromTo("#cnt-good", { scale: 0.88 }, { scale: 1, duration: 2.6, ease: "power3.out" }, s4 + 6.4);
+
+      tl.fromTo(".s4-sop", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, s4 + 10.6);
+      tl.fromTo(".sop-item", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, stagger: 0.18, ease: "power3.out" }, s4 + 11.4);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZORIENT — Live Trading Documentation</title>
+  <link rel="icon" type="image/png" href="/static/assets/zorient-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="workspace" id="workspace">
+    <div id="sidebarOverlay" class="sidebar-overlay hidden" aria-hidden="true"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Dokumentasi">
+      <div class="sidebar-header">
+        <a href="#overview" class="brand-link" aria-label="ZORIENT — Find Your Direction">
+          <img src="/static/assets/zorient-logo-dark.png" alt="ZORIENT" class="brand-logo logo-dark" />
+          <img src="/static/assets/zorient-logo-light.png" alt="ZORIENT" class="brand-logo logo-light" />
+        </a>
+        <button id="sidebarCollapseBtn" class="icon-btn ghost sm" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group">
+          <div class="nav-group-label">Ringkasan</div>
+          <a href="#overview" class="nav-item active" data-section="overview" data-crumb="Overview">
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            <span class="nav-label">Overview</span>
+          </a>
+          <a href="#positions" class="nav-item" data-section="positions" data-crumb="Posisi Live">
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span class="nav-label">Posisi Live</span>
+            <span class="nav-badge mono" id="navOpenCount">0</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Analitik</div>
+          <a href="#performance" class="nav-item" data-section="performance" data-crumb="Kurva & Kalender">
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span class="nav-label">Kurva &amp; Kalender</span>
+          </a>
+          <a href="#breakdown" class="nav-item" data-section="breakdown" data-crumb="Breakdown & Cashflow">
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+            <span class="nav-label">Breakdown &amp; Cashflow</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Dokumentasi</div>
+          <a href="#journal" class="nav-item" data-section="journal" data-crumb="Riwayat & Jurnal">
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span class="nav-label">Riwayat &amp; Jurnal</span>
+          </a>
+          <a href="#methodology" class="nav-item" data-section="methodology" data-crumb="Metodologi & Metrik">
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span class="nav-label">Metodologi &amp; Metrik</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="liveStatusPill" class="status-card offline" title="Status koneksi MT5">
+          <span class="status-dot"></span>
+          <div class="status-meta">
+            <div class="status-title" id="liveStatusText">Menghubungkan...</div>
+            <div class="status-sub mono" id="accountBadge">Menunggu MT5</div>
+          </div>
+        </div>
+        <div class="sidebar-meta-row">
+          <span class="meta-chip mono" id="currencyBadge">USD</span>
+          <span class="meta-chip" id="timezoneBadge">Asia/Makassar</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="main-column">
+      <!-- Clean Sticky Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn ghost sm mobile-only" aria-label="Buka menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="crumb-root">Dokumentasi</span>
+            <svg class="crumb-sep" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            <span class="crumb-current" id="breadcrumbCurrent">Overview</span>
+          </nav>
+        </div>
+
+        <div class="topbar-center">
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="globalSearchInput" class="search-input" placeholder="Cari pair, setup tag, atau catatan..." aria-label="Cari dokumentasi trade" />
+            <kbd class="kbd-hint">/</kbd>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="segmented-control" id="rangeSelector" role="group" aria-label="Rentang waktu">
+            <button class="seg-btn active" data-days="all">Semua</button>
+            <button class="seg-btn" data-days="90">90H</button>
+            <button class="seg-btn" data-days="30">30H</button>
+            <button class="seg-btn" data-days="7">7H</button>
+          </div>
+
+          <div class="header-actions">
+            <button id="themeToggleBtn" class="icon-btn ghost" title="Ganti tema terang / gelap" aria-label="Ganti tema">
+              <svg id="themeIconDark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              <svg id="themeIconLight" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+
+            <button id="privacyToggleBtn" class="icon-btn ghost" title="Mode Privasi (sembunyikan nominal & nomor akun)" aria-label="Toggle mode privasi">
+              <svg id="privacyIconOpen" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="privacyIconClosed" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            </button>
+
+            <button id="adminToggleBtn" class="icon-btn ghost" title="Kunci / buka mode edit jurnal (Admin PIN)" aria-label="Admin PIN">
+              <svg id="adminIconLocked" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <svg id="adminIconUnlocked" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+            </button>
+
+            <button id="syncNowBtn" class="icon-btn ghost" title="Sinkronkan ulang data dari MT5" aria-label="Sinkronkan sekarang">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Readable Content Area -->
+      <main class="content">
+        <section id="overview" class="doc-section">
+          <div class="section-head">
+            <div>
+              <h1 class="page-heading">Ringkasan Performa</h1>
+              <p class="section-desc">Dokumentasi hasil trading live 100% read-only langsung dari terminal MetaTrader 5, dengan pemisahan cashflow deposit dan withdrawal.</p>
+            </div>
+          </div>
+
+          <div class="metric-strip" aria-label="Ringkasan Metrik Utama">
+            <div class="metric-cell">
+              <span class="metric-label">Growth Trading</span>
+              <span class="metric-value mono" id="kpiGrowth">0.00%</span>
+              <span class="metric-sub mono" id="kpiNetProfit">Net: $0.00</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Balance &amp; Equity</span>
+              <span class="metric-value mono" id="kpiBalance">$0.00</span>
+              <span class="metric-sub" id="kpiEquityFloating">Equity: $0.00 (0.00)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Win Rate</span>
+              <span class="metric-value mono" id="kpiWinRate">0.0%</span>
+              <span class="metric-sub" id="kpiWinLossCount">0W / 0L</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Profit Factor</span>
+              <span class="metric-value mono" id="kpiProfitFactor">0.00</span>
+              <span class="metric-sub" id="kpiPayoff">Avg W/L: $0.00 / $0.00</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Max Drawdown</span>
+              <span class="metric-value mono text-loss" id="kpiMaxDD">0.00%</span>
+              <span class="metric-sub mono" id="kpiMaxDDUsd">-$0.00</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Expectancy</span>
+              <span class="metric-value mono" id="kpiExpectancy">$0.00</span>
+              <span class="metric-sub" id="kpiTotalTrades">0 Trade • Streak: 0</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="positions" class="doc-section">
+          <div class="section-bar">
+            <div class="section-bar-left">
+              <h2>Posisi Terbuka</h2>
+              <span class="pill-count mono" id="openCountBadge">0</span>
+            </div>
+            <div class="section-bar-right">
+              <span class="mono muted-text" id="totalFloatingBadge">Floating: $0.00</span>
+            </div>
+          </div>
+          <div class="surface-box">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ticket</th>
+                    <th>Pair</th>
+                    <th>Arah</th>
+                    <th class="num">Lot</th>
+                    <th class="num">Entry</th>
+                    <th class="num">Current</th>
+                    <th class="num">SL / TP</th>
+                    <th class="num">Swap</th>
+                    <th class="num">Floating P&amp;L</th>
+                  </tr>
+                </thead>
+                <tbody id="openPositionsBody">
+                  <tr><td colspan="9" class="empty-cell">Tidak ada posisi terbuka saat ini.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="performance" class="doc-section">
+          <div class="analytics-grid">
+            <div class="surface-box chart-surface">
+              <div class="surface-head">
+                <div>
+                  <h2>Kurva Performa</h2>
+                  <span class="muted-text" id="curveSubtitle">Progresi kumulatif dari histori closed trade</span>
+                </div>
+                <div class="segmented-control compact" id="curveModeToggle">
+                  <button class="seg-btn active" data-mode="pct">% Growth</button>
+                  <button class="seg-btn" data-mode="equity">Equity</button>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="equityChart"></canvas>
+                <div id="chartTooltip" class="chart-tooltip hidden"></div>
+              </div>
+            </div>
+
+            <div class="surface-box calendar-surface">
+              <div class="surface-head">
+                <div>
+                  <h2>Kalender P&amp;L</h2>
+                  <span class="mono muted-text" id="calendarMonthTotal">$0.00</span>
+                </div>
+                <div class="cal-nav">
+                  <button id="calPrevBtn" class="icon-btn ghost sm" aria-label="Bulan sebelumnya">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <span id="calMonthLabel" class="cal-month-label">-</span>
+                  <button id="calNextBtn" class="icon-btn ghost sm" aria-label="Bulan berikutnya">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="calendar-weekdays">
+                <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+              </div>
+              <div id="calendarGrid" class="calendar-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="breakdown" class="doc-section">
+          <div class="section-bar">
+            <h2>Breakdown Performa &amp; Cashflow</h2>
+          </div>
+          <div class="breakdown-grid">
+            <div class="surface-box">
+              <div class="surface-head compact">
+                <h3>Berdasarkan Pair</h3>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Pair</th>
+                      <th class="num">Trade</th>
+                      <th class="num">Winrate</th>
+                      <th class="num">Net P&amp;L</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bySymbolBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="surface-box">
+              <div class="surface-head compact">
+                <h3>Berdasarkan Sesi</h3>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Sesi</th>
+                      <th class="num">Trade</th>
+                      <th class="num">Winrate</th>
+                      <th class="num">Net P&amp;L</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bySessionBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="surface-box">
+              <div class="surface-head compact">
+                <h3>Arah &amp; Modal Akun</h3>
+              </div>
+              <div id="bySideList" class="mini-stat-list"></div>
+              <div class="hairline"></div>
+              <div id="cashflowSummaryBox" class="cashflow-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="journal" class="doc-section">
+          <div class="section-bar wrap">
+            <div class="section-bar-left">
+              <h2>Riwayat Trade &amp; Jurnal</h2>
+              <span class="pill-count mono" id="tradesCountBadge">0</span>
+            </div>
+            <div class="filter-bar">
+              <select id="sideFilterSelect" class="select-field" aria-label="Filter arah trade">
+                <option value="ALL">Semua Arah</option>
+                <option value="BUY">BUY</option>
+                <option value="SELL">SELL</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="surface-box">
+            <div class="table-wrap">
+              <table class="data-table clickable-rows">
+                <thead>
+                  <tr>
+                    <th>Waktu Tutup</th>
+                    <th>Pair</th>
+                    <th>Arah</th>
+                    <th class="num">Lot</th>
+                    <th class="num">Entry → Exit</th>
+                    <th>Sesi</th>
+                    <th>Setup / Tag</th>
+                    <th class="num">Durasi</th>
+                    <th class="num">Net P&amp;L</th>
+                  </tr>
+                </thead>
+                <tbody id="closedTradesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="methodology" class="doc-section">
+          <details class="doc-accordion" open>
+            <summary class="doc-accordion-summary">
+              <span>Metodologi Pencatatan &amp; Definisi Metrik</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="doc-prose-grid">
+              <div class="prose-item">
+                <h3>Integrasi Read-Only MT5</h3>
+                <p>Data diambil langsung dari terminal MetaTrader 5 secara <strong>100% read-only</strong> (tanpa akses eksekusi order) dan disimpan berkala ke SQLite agar tetap dapat diakses saat terminal offline.</p>
+              </div>
+              <div class="prose-item">
+                <h3>Pemisahan Cashflow</h3>
+                <p>Transaksi <code>DEPOSIT</code> dan <code>WITHDRAWAL</code> dipisahkan dari kalkulasi profit. Nilai <strong>Growth Trading (%)</strong> mencerminkan kinerja murni trading terhadap total modal masuk.</p>
+              </div>
+              <div class="prose-item">
+                <h3>Profit Factor &amp; Expectancy</h3>
+                <p><strong>Profit Factor</strong> adalah rasio total gross win dibagi total gross loss (nilai &gt; 1.50 sehat). <strong>Expectancy</strong> menunjukkan rata-rata ekspektasi profit bersih per eksekusi trade.</p>
+              </div>
+              <div class="prose-item">
+                <h3>Jurnal &amp; Mode Privasi</h3>
+                <p>Klik baris trade mana pun untuk melihat detail <em>Entry, Exit, Komisi, Swap</em>, dan menulis catatan evaluasi (dilindungi PIN Admin). Aktifkan <strong>Mode Privasi</strong> saat membagikan tautan ke publik.</p>
+              </div>
+            </div>
+          </details>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card sm">
+      <div class="modal-header">
+        <h3 id="pinModalTitle">Buka Mode Admin Jurnal</h3>
+        <button class="icon-btn ghost sm" id="closePinModalBtn" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="muted-text">Masukkan PIN admin untuk mengedit tag setup, emosi, rating, dan catatan evaluasi trade.</p>
+      <form id="pinForm" class="modal-form">
+        <input type="password" id="pinInput" class="input-field full" placeholder="Masukkan PIN..." autocomplete="off" required />
+        <div id="pinErrorMsg" class="error-text hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelPinBtn">Batal</button>
+          <button type="submit" class="btn-primary">Buka Kunci</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Trade Inspector & Journal Drawer -->
+  <div id="tradeDrawerBackdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTradeTitle">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3 id="modalTradeTitle">Detail Trade</h3>
+          <div class="muted-text mono" id="modalTradeSub">-</div>
+        </div>
+        <button class="icon-btn ghost sm" id="closeTradeModalBtn" aria-label="Tutup drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="modalTradeMetrics" class="trade-detail-grid"></div>
+
+        <div class="hairline"></div>
+
+        <form id="tradeNoteForm" class="modal-form">
+          <div class="form-row">
+            <label class="field-label">
+              <span>Setup / Strategi Tag</span>
+              <input type="text" id="noteSetupInput" class="input-field full" placeholder="cth: SMC FVG, London Sweep" />
+            </label>
+            <label class="field-label">
+              <span>Emosi / Kondisi</span>
+              <select id="noteEmotionSelect" class="select-field full">
+                <option value="">-- Pilih --</option>
+                <option value="Tenang / Disiplin">Tenang / Disiplin</option>
+                <option value="FOMO">FOMO</option>
+                <option value="Revenge">Revenge</option>
+                <option value="Ragu-ragu">Ragu-ragu</option>
+                <option value="Overconfident">Overconfident</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field-label">
+            <span>Rating Eksekusi (1–5)</span>
+            <div class="rating-row" id="ratingButtons">
+              <button type="button" class="rate-btn" data-val="1">1</button>
+              <button type="button" class="rate-btn" data-val="2">2</button>
+              <button type="button" class="rate-btn" data-val="3">3</button>
+              <button type="button" class="rate-btn" data-val="4">4</button>
+              <button type="button" class="rate-btn" data-val="5">5</button>
+            </div>
+          </label>
+
+          <label class="field-label">
+            <span>Catatan Evaluasi</span>
+            <textarea id="noteTextInput" class="input-field full" rows="5" placeholder="Alasan entry, struktur market, manajemen risiko, dan pelajaran dari trade ini..."></textarea>
+          </label>
+
+          <div id="noteLockBanner" class="lock-banner hidden">
+            Mode Read-Only Publik. Klik ikon kunci (Admin) di header untuk membuka izin edit jurnal.
+          </div>
+          <div id="noteSaveStatus" class="status-text hidden"></div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="closeTradeFooterBtn">Tutup</button>
+            <button type="submit" class="btn-primary" id="saveNoteBtn">Simpan Catatan</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

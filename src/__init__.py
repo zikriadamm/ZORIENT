@@ -1,0 +1,1 @@
+"""Forex Quant Analyzer package."""

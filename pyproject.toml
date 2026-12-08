@@ -1,0 +1,28 @@
+[project]
+name = "forex-quant-analyzer"
+version = "0.1.0"
+description = "Chat/CLI-driven 100% Read-Only Forex quant engine: MT5 integration, SMC/ICT screener, conservative backtester, walk-forward, Monte Carlo, intermarket & risk tools."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "MetaTrader5>=5.0.45",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "websockets>=12.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "pyarrow>=17.0.0",
+    "python-dotenv>=1.0.1",
+    "requests>=2.32.0",
+    "tzdata>=2024.1",
+    "yfinance>=0.2.48",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
